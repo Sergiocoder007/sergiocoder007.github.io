@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're on the list — Walk with Jesus</title>
+<meta name="description" content="Read the Gospels in 40 days and walk with Jesus from Bethlehem to the end. A new iPhone app — join the waitlist.">
+<meta property="og:title" content="Walk with Jesus — coming soon to iPhone">
+<meta property="og:description" content="Read the Gospels in 40 days. Walk with Him, all the way to the end. Join the waitlist.">
+<meta property="og:image" content="https://sergiocoder007.github.io/walkwithjesus/logo.png">
+<meta name="theme-color" content="#2a0c32">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --plum:#2a0c32; --plum2:#4a1a4c; --gold:#f3c86e; --cream:#fff4e6; --muted:#d9c6dc; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#16051a; } html, body { min-height:100%; }
+  ::placeholder { color:rgba(255,244,230,.45); }
+  body {
+    font-family:Inter, system-ui, -apple-system, sans-serif; color:var(--cream);
+    background: radial-gradient(120% 900px at 50% 0%, #5c2654 0%, var(--plum) 55%, #16051a 100%) no-repeat, #16051a;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  .stars { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .star { position:absolute; border-radius:50%; background:#fff; animation:tw 4s ease-in-out infinite; }
+  @keyframes tw { 0%,100%{opacity:.15} 50%{opacity:.9} }
+  main { position:relative; z-index:1; max-width:520px; margin:0 auto; padding:48px 22px 40px; text-align:center; }
+  .logo { width:132px; height:132px; border-radius:50%; box-shadow:0 0 60px rgba(243,200,110,.35); animation:float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .pill { display:inline-block; margin:26px 0 14px; padding:8px 18px; border-radius:999px; background:var(--gold); color:var(--plum); font-weight:700; font-size:13px; letter-spacing:.08em; }
+  h1 { font-family:Lora, Georgia, serif; font-weight:700; font-size:44px; line-height:1.08; }
+  h1 span { color:var(--gold); }
+  .lead { font-family:Lora, Georgia, serif; font-style:italic; font-size:20px; color:var(--muted); margin:14px 0 26px; line-height:1.45; }
+  .feats { display:grid; gap:10px; text-align:left; margin:0 0 30px; }
+  .feat { display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(243,200,110,.18); }
+  .feat b { display:block; font-size:15px; margin-bottom:2px; }
+  .feat small { color:var(--muted); font-size:14px; line-height:1.4; }
+  .ic { font-size:22px; line-height:1.2; }
+  form { text-align:left; padding:24px 20px; border-radius:24px; background:rgba(22,5,26,.6); border:1px solid rgba(243,200,110,.35); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  form h2 { font-family:Lora, Georgia, serif; font-size:26px; text-align:center; margin-bottom:6px; }
+  form p.sub { text-align:center; color:var(--muted); font-size:14px; margin-bottom:18px; }
+  label { display:block; font-size:13px; font-weight:600; color:var(--muted); margin:14px 0 6px; }
+  input[type=text], input[type=email] { width:100%; padding:15px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:var(--cream); font-size:16px; font-family:inherit; }
+  input:focus { outline:2px solid var(--gold); border-color:transparent; }
+  .choices { display:grid; gap:8px; }
+  .choice { display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); cursor:pointer; font-size:15px; color:var(--cream); margin:0; font-weight:500; }
+  .choice input { accent-color:#f3c86e; width:18px; height:18px; }
+  .choice:has(input:checked) { border-color:var(--gold); background:rgba(243,200,110,.12); }
+  button { width:100%; margin-top:20px; padding:17px; border:0; border-radius:999px; background:var(--gold); color:var(--plum); font-size:18px; font-weight:700; font-family:inherit; cursor:pointer; box-shadow:0 0 30px rgba(243,200,110,.45); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.025)} }
+  button:disabled { opacity:.6; animation:none; }
+  .fine { font-size:12px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.5; }
+  .msg { display:none; text-align:center; padding:30px 10px; }
+  .msg h2 { font-family:Lora, Georgia, serif; font-size:30px; color:var(--gold); margin:10px 0; }
+  .msg p { color:var(--muted); line-height:1.5; }
+  .err { color:#ffb4a8; font-size:14px; text-align:center; margin-top:10px; display:none; }
+  .hp { position:absolute; left:-9999px; }
+  footer { margin-top:30px; font-size:12px; color:rgba(217,198,220,.6); }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+</style>
+</head>
+<body>
+<main style="padding-top:90px">
+  <img class="logo" src="logo.png" alt="Walk with Jesus logo">
+  <div style="font-size:46px;margin-top:28px">🙏</div>
+  <h1 style="font-size:40px;margin-top:8px">You're on <span>the list</span></h1>
+  <p class="lead">Thank you for walking with us.<br>We'll email you the day Walk with Jesus launches.</p>
+  <p style="color:var(--muted);line-height:1.6">The whole Bible · read out loud<br>Pay once, free for life</p>
+  <p style="margin-top:28px;color:var(--gold);font-weight:600">Follow along on Instagram for a new day of the journey.</p>
+</main>
+</body>
+</html>

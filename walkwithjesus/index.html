@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk with Jesus — Join the waitlist</title>
+<meta name="description" content="Read the Gospels in 40 days and walk with Jesus from Bethlehem to the end. A new iPhone app — join the waitlist.">
+<meta property="og:title" content="Walk with Jesus — coming soon to iPhone">
+<meta property="og:description" content="Read the Gospels in 40 days. Walk with Him, all the way to the end. Join the waitlist.">
+<meta property="og:image" content="https://sergiocoder007.github.io/walkwithjesus/logo.png">
+<meta name="theme-color" content="#2a0c32">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --plum:#2a0c32; --plum2:#4a1a4c; --gold:#f3c86e; --cream:#fff4e6; --muted:#d9c6dc; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#16051a; } html, body { min-height:100%; }
+  ::placeholder { color:rgba(255,244,230,.45); }
+  body {
+    font-family:Inter, system-ui, -apple-system, sans-serif; color:var(--cream);
+    background: radial-gradient(120% 900px at 50% 0%, #5c2654 0%, var(--plum) 55%, #16051a 100%) no-repeat, #16051a;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  .stars { position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .star { position:absolute; border-radius:50%; background:#fff; animation:tw 4s ease-in-out infinite; }
+  @keyframes tw { 0%,100%{opacity:.15} 50%{opacity:.9} }
+  main { position:relative; z-index:1; max-width:520px; margin:0 auto; padding:48px 22px 40px; text-align:center; }
+  .logo { width:132px; height:132px; border-radius:50%; box-shadow:0 0 60px rgba(243,200,110,.35); animation:float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .pill { display:inline-block; margin:26px 0 14px; padding:8px 18px; border-radius:999px; background:var(--gold); color:var(--plum); font-weight:700; font-size:13px; letter-spacing:.08em; }
+  h1 { font-family:Lora, Georgia, serif; font-weight:700; font-size:44px; line-height:1.08; }
+  h1 span { color:var(--gold); }
+  .lead { font-family:Lora, Georgia, serif; font-style:italic; font-size:20px; color:var(--muted); margin:14px 0 26px; line-height:1.45; }
+  .feats { display:grid; gap:10px; text-align:left; margin:0 0 30px; }
+  .feat { display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.05); border:1px solid rgba(243,200,110,.18); }
+  .feat b { display:block; font-size:15px; margin-bottom:2px; }
+  .feat small { color:var(--muted); font-size:14px; line-height:1.4; }
+  .ic { font-size:22px; line-height:1.2; }
+  form { text-align:left; padding:24px 20px; border-radius:24px; background:rgba(22,5,26,.6); border:1px solid rgba(243,200,110,.35); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  form h2 { font-family:Lora, Georgia, serif; font-size:26px; text-align:center; margin-bottom:6px; }
+  form p.sub { text-align:center; color:var(--muted); font-size:14px; margin-bottom:18px; }
+  label { display:block; font-size:13px; font-weight:600; color:var(--muted); margin:14px 0 6px; }
+  input[type=text], input[type=email] { width:100%; padding:15px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:var(--cream); font-size:16px; font-family:inherit; }
+  input:focus { outline:2px solid var(--gold); border-color:transparent; }
+  .choices { display:grid; gap:8px; }
+  .choice { display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); cursor:pointer; font-size:15px; color:var(--cream); margin:0; font-weight:500; }
+  .choice input { accent-color:#f3c86e; width:18px; height:18px; }
+  .choice:has(input:checked) { border-color:var(--gold); background:rgba(243,200,110,.12); }
+  button { width:100%; margin-top:20px; padding:17px; border:0; border-radius:999px; background:var(--gold); color:var(--plum); font-size:18px; font-weight:700; font-family:inherit; cursor:pointer; box-shadow:0 0 30px rgba(243,200,110,.45); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.025)} }
+  button:disabled { opacity:.6; animation:none; }
+  .fine { font-size:12px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.5; }
+  .msg { display:none; text-align:center; padding:30px 10px; }
+  .msg h2 { font-family:Lora, Georgia, serif; font-size:30px; color:var(--gold); margin:10px 0; }
+  .msg p { color:var(--muted); line-height:1.5; }
+  .err { color:#ffb4a8; font-size:14px; text-align:center; margin-top:10px; display:none; }
+  .hp { position:absolute; left:-9999px; }
+  footer { margin-top:30px; font-size:12px; color:rgba(217,198,220,.6); }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main>
+  <img class="logo" src="logo.png" alt="Walk with Jesus logo: Jesus with open arms above an open Bible">
+  <div class="pill">COMING SOON TO iPHONE</div>
+  <h1>Walk with <span>Jesus</span></h1>
+  <p class="lead">Read the Gospels in 40 days.<br>Walk with Him, all the way to the end.</p>
+
+  <div class="feats">
+    <div class="feat"><div class="ic">📖</div><div><b>40 days through the Gospels</b><small>One short reading a day, starting in Bethlehem.</small></div></div>
+    <div class="feat"><div class="ic">🚶</div><div><b>A journey you can see</b><small>Walk through 11 illustrated Holy Land places as you read.</small></div></div>
+    <div class="feat"><div class="ic">🔊</div><div><b>Read aloud</b><small>Listen to every passage, even with your screen off.</small></div></div>
+    <div class="feat"><div class="ic">✨</div><div><b>No ads, ever</b><small>One-time $14.99 for lifetime access. No subscription.</small></div></div>
+  </div>
+
+  <form id="wl" novalidate>
+    <div id="fields">
+      <h2>Join the waitlist</h2>
+      <p class="sub">Be the first to know when it launches.</p>
+      <label for="name">First name</label>
+      <input type="text" id="name" name="name" autocomplete="given-name" placeholder="Your first name">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      <label>Would you pay $14.99 once for lifetime access?</label>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="would_pay" value="Yes — I'd pay $14.99" checked> Yes, I'd pay $14.99</label>
+        <label class="choice"><input type="radio" name="would_pay" value="Maybe"> Maybe</label>
+        <label class="choice"><input type="radio" name="would_pay" value="Only if it were free"> Only if it were free</label>
+      </div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <button type="submit" id="btn">Join the waitlist →</button>
+      <p class="err" id="err">Something went wrong. Please try again in a moment.</p>
+      <p class="fine">We'll only email you about the app's launch. No spam, unsubscribe anytime.</p>
+    </div>
+    <div class="msg" id="done">
+      <div style="font-size:42px">🙏</div>
+      <h2>You're on the list</h2>
+      <p>Thank you for walking with us. We'll email you the day Walk with Jesus launches.<br><br>Follow along on Instagram for a new day of the journey.</p>
+    </div>
+  </form>
+  <footer>© Walk with Jesus · Scripture from the World English Bible (public domain)</footer>
+</main>
+<script>
+  const s = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const d = document.createElement('div'); d.className = 'star';
+    const z = Math.random() * 2.2 + 0.8;
+    Object.assign(d.style, { left: Math.random()*100+'%', top: Math.random()*100+'%', width: z+'px', height: z+'px', animationDelay: (Math.random()*4)+'s' });
+    s.appendChild(d);
+  }
+  const ENDPOINT = 'https://formsubmit.co/ajax/afrozbuilds@gmail.com';
+  const f = document.getElementById('wl'), btn = document.getElementById('btn'), err = document.getElementById('err');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.style.display = 'none';
+    const email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.email.focus(); err.textContent = 'Please enter a valid email.'; err.style.display = 'block'; return; }
+    if (f._honey.value) return;
+    btn.disabled = true; btn.textContent = 'Joining…';
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: f.name.value.trim(), email, would_pay: f.would_pay.value,
+          source: new URLSearchParams(location.search).get('src') || 'instagram',
+          _subject: 'New Walk with Jesus waitlist signup', _template: 'table' })
+      });
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('fields').style.display = 'none';
+      document.getElementById('done').style.display = 'block';
+    } catch (x) {
+      err.textContent = 'Something went wrong. Please try again in a moment.'; err.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Join the waitlist →';
+    }
+  });
+</script>
+</body>
+</html>
